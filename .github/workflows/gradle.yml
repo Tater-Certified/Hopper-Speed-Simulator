@@ -16,16 +16,16 @@ jobs:
           key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
           restore-keys: |
             ${{ runner.os }}-gradle-
-      - name: validate gradle wrapper
-        uses: gradle/actions/wrapper-validation@v6
+
       - name: setup jdk Ubuntu-latest
         uses: actions/setup-java@v6
         with:
-          distribution: 'temurin'
+          distribution: temurin
           java-version: 25
 
-      - name: make gradle wrapper executable
-        run: chmod +x ./gradlew
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
       - name: build
         run: ./gradlew build --no-daemon
       - name: capture build artifacts
