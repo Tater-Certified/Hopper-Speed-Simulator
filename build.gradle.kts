@@ -130,9 +130,9 @@ dependencies {
     mainCompileOnly(libs.annotations)
     mainCompileOnly(libs.mixin)
     mainCompileOnly(libs.mixinextras)
-    mainCompileOnly("maven.modrinth:lithium:mc26.2-0.25.0-fabric")
+    mainCompileOnly("maven.modrinth:lithium:mc26.4-0.27.1-fabric")
     implementation("com.github.Tater-Certified:MixinConstraints:217bb39900")
-    implementation("com.github.bawnorton.mixinsquared:mixinsquared-common:0.3.7-beta.2")
+    implementation("com.github.bawnorton.mixinsquared:mixinsquared-common:0.3.9")
 }
 
 tasks.withType<ProcessResources> {
