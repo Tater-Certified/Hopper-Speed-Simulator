@@ -90,8 +90,8 @@ public abstract class HopperMixin extends RandomizableContainerBlockEntity imple
      * Prevents item duplication if only a partial transfer occurs
      */
     @ModifyArg(method = "ejectItems", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;setCount(I)V"), index = 0)
-    private static int hopperspeedsim$failedEjectCorrectItems(int count, @Local(name = "result") ItemStack result) {
-        return result.getCount();
+    private static int hopperspeedsim$failedEjectCorrectItems(int count, @Local(name = "result") ItemStack result, @Local(name = "itemStack")  ItemStack itemStack) {
+        return itemStack.count() + result.count();
     }
 
     private static boolean tryTakeInMultipleItemFromSlot(final Hopper hopper, final Container container, final int slot, final Direction direction, Level level) {
