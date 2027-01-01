@@ -46,9 +46,10 @@ public abstract class LithiumHopperCompatMixin {
         if (stack.count() == 1) {
             return original.call(_to, stack, fromDirection);
         } else {
+            int preTransferred = stack.count();
             // At least moved one item
             int transferred = LithiumHopperHelperUtils.tryMoveItems(_to, stack, stack.count(), fromDirection);
-            if (transferred == stack.getCount()) {
+            if (transferred == preTransferred) {
                 // Full move
                 return true;
             } else if (transferred > 0) {
@@ -56,7 +57,7 @@ public abstract class LithiumHopperCompatMixin {
                 _to.setChanged();
                 ((LithiumCompatHopperBlockEntityDataInterface)to).getFromContainer().setChanged();
             }
-            ((LithiumCompatHopperBlockEntityDataInterface)to).setHopperTransferred(transferred);
+            ((LithiumCompatHopperBlockEntityDataInterface)to).setHopperRefundAmount(preTransferred - transferred);
             return false;
         }
     }
@@ -66,18 +67,8 @@ public abstract class LithiumHopperCompatMixin {
      */
     @TargetHandler(mixin = "net.caffeinemc.mods.lithium.mixin.block.hopper.HopperBlockEntityMixin", name = "lithiumExtract")
     @WrapOperation(method = "@MixinSquared:Handler", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;setCount(I)V"))
-    private static void hopperspeedsim$lithiumCompatSetHopperLeftovers(ItemStack instance, int count, Operation<Void> original, @Local(argsOnly = true) Hopper to, @Local(argsOnly = true) Level level) {
-        int refundAmount = ((ServerLevel) level).getGameRules().get(HopperSpeedSimGameRules.ITEMS_PER_TRANSFER) - ((LithiumCompatHopperBlockEntityDataInterface)to).getHopperTransferred();
-        original.call(instance, instance.count() + refundAmount);
-    }
-
-    /**
-     * Prevent item loss. I have to do it this way because MixinSquared doesn't support getting local variables (besides args)
-     */
-    @TargetHandler(mixin = "net.caffeinemc.mods.lithium.mixin.block.hopper.HopperBlockEntityMixin", name = "lithiumExtract")
-    @ModifyArg(method = "@MixinSquared:Handler", at = @At(value = "INVOKE", target = "Lnet/caffeinemc/mods/lithium/common/hopper/LithiumStackList;rollbackModCount(II)V"), index = 0)
-    private static int hopperspeedsim$lithiumCompatSetHopperModuloValue(int amount, @Local(argsOnly = true) Hopper to) {
-        return ((LithiumCompatHopperBlockEntityDataInterface)to).getHopperTransferred();
+    private static void hopperspeedsim$lithiumCompatSetHopperLeftovers(ItemStack instance, int count, Operation<Void> original, @Local(argsOnly = true) Hopper to) {
+        original.call(instance, instance.count() + ((LithiumCompatHopperBlockEntityDataInterface)to).getHopperRefundAmount());
     }
 
     /**

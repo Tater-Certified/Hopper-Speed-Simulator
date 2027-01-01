@@ -25,21 +25,11 @@ import org.spongepowered.asm.mixin.injection.*;
 
 @Mixin(HopperBlockEntity.class)
 public abstract class HopperMixin extends RandomizableContainerBlockEntity implements LithiumCompatHopperBlockEntityDataInterface {
-    private int transferredItems;
+    private int refundAmount;
     private Container fromContainer;
 
     protected HopperMixin(BlockEntityType<?> type, BlockPos worldPosition, BlockState blockState) {
         super(type, worldPosition, blockState);
-    }
-
-    @Override
-    public int getHopperTransferred() {
-        return this.transferredItems;
-    }
-
-    @Override
-    public void setHopperTransferred(int transferred) {
-        this.transferredItems = transferred;
     }
 
     @Override
@@ -50,6 +40,16 @@ public abstract class HopperMixin extends RandomizableContainerBlockEntity imple
     @Override
     public void setFromContainer(Container fromContainer) {
         this.fromContainer = fromContainer;
+    }
+
+    @Override
+    public int getHopperRefundAmount() {
+        return this.refundAmount;
+    }
+
+    @Override
+    public void setHopperRefundAmount(int amount) {
+        this.refundAmount = amount;
     }
 
     @Shadow

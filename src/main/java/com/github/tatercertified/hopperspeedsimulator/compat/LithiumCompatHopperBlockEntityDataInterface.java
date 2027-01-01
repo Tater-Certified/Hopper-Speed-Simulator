@@ -7,8 +7,8 @@ package com.github.tatercertified.hopperspeedsimulator.compat;
 import net.minecraft.world.Container;
 
 public interface LithiumCompatHopperBlockEntityDataInterface {
-    int getHopperTransferred();
-    void setHopperTransferred(int transferred);
+    int getHopperRefundAmount();
+    void setHopperRefundAmount(int amount);
     Container getFromContainer();
     void setFromContainer(Container fromContainer);
 }
