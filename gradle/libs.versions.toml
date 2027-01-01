@@ -7,7 +7,7 @@ unimined = "1.4.2-SNAPSHOT"
 annotations = { group = "org.jetbrains", name = "annotations", version = "26.0.2" }
 mixin = { group = "org.spongepowered", name = "mixin", version = "0.8.7-SNAPSHOT" }
 asm = { group = "org.ow2.asm", name = "asm-tree", version = "9.7.1"}
-mixinextras = { group = "io.github.llamalad7", name = "mixinextras-common", version = "0.5.2"}
+mixinextras = { group = "io.github.llamalad7", name = "mixinextras-common", version = "0.5.5"}
 
 [plugins]
 shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
